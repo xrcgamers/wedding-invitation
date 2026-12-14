@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wedding Responses</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+  <main class="admin-shell">
+    <header class="admin-header">
+      <p class="eyebrow">PRIVATE EVENT MANAGEMENT</p>
+      <h1>Guest responses</h1>
+      <p class="muted">A summary of the wedding invitation replies.</p>
+      <a class="text-link" href="index.html">← Back to guest management</a>
+    </header>
+    <section class="panel" id="responses-login">
+      <h2>Administrator sign in</h2>
+      <p class="muted">Sign in with the same administrator account used on the guest management page.</p>
+      <form id="responses-login-form" class="stack">
+        <label>Email<input id="responses-email" type="email" required></label>
+        <label>Password<input id="responses-password" type="password" required></label>
+        <button class="button button-gold" type="submit">Sign in</button>
+        <p class="form-message" id="responses-login-message" role="status"></p>
+      </form>
+    </section>
+    <section id="responses-panel" hidden>
+      <div class="stats">
+        <article class="stat-card"><span>Invited</span><strong id="total-count">0</strong></article>
+        <article class="stat-card"><span>Accepted</span><strong id="yes-count">0</strong></article>
+        <article class="stat-card"><span>Declined</span><strong id="no-count">0</strong></article>
+        <article class="stat-card"><span>Pending</span><strong id="pending-count">0</strong></article>
+      </div>
+      <section class="panel">
+        <div class="toolbar"><h2>All guests</h2><button class="button button-outline" id="responses-sign-out">Sign out</button></div>
+        <input id="search-guests" class="search-input" type="search" placeholder="Search guests…">
+        <div class="table-wrap">
+          <table><thead><tr><th>Guest</th><th>Response</th><th>Responded</th></tr></thead>
+          <tbody id="response-rows"><tr><td colspan="3" class="muted">Loading…</td></tr></tbody></table>
+        </div>
+      </section>
+    </section>
+    <footer class="site-footer">A celebration of love · Wedding invitation system</footer>
+  </main>
+  <script type="module" src="js/responses.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "REPLACE_WITH_ADMIN_AUTH_UID";
+    }
+
+    match /guests/{guestId} {
+      // Invitation page may look up a guest by their long, random token.
+      // Do not permit public collection listing.
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+
+      // Guests may change only RSVP fields on their own token-protected record.
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['rsvp', 'respondedAt'])
+        && request.resource.data.rsvp in ['CONFIRMED', 'DECLINED']
+        && request.resource.data.respondedAt == request.time
+      );
+    }
+  }
+}

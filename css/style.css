@@ -1,0 +1,763 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+  --paper: #fbfaf7;
+  --ink: #37332e;
+  --muted: #81796f;
+  --gold: #b99a61;
+  --gold-dark: #987a45;
+  --line: rgba(185,154,97,.38);
+  --white: #fff;
+
+  font-family: "DM Sans", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1, h2, p {
+  margin-top: 0;
+}
+
+h1, h2, .couple-names, .detail-value {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 6vw, 3.8rem);
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: .4rem;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: var(--gold-dark);
+  letter-spacing: .22em;
+  font-size: .66rem;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   2. ADMIN DASHBOARD
+========================================= */
+
+.admin-page {
+  background: #f5f2ec;
+}
+
+.admin-shell {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 52px 0 28px;
+}
+
+.admin-header {
+  margin-bottom: 28px;
+}
+
+.admin-header h1 {
+  margin: 8px 0;
+}
+
+.panel {
+  background: rgba(255,255,255,.92);
+  border: 1px solid #e9e2d6;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 18px 0;
+  box-shadow: 0 10px 35px rgba(50,40,25,.035);
+}
+
+.stack {
+  display: grid;
+  gap: 16px;
+  max-width: 440px;
+  margin-top: 20px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-size: .88rem;
+  color: #61594f;
+}
+
+input {
+  width: 100%;
+  border: 1px solid #ded6c9;
+  border-radius: 8px;
+  padding: 12px 13px;
+  color: var(--ink);
+  background: white;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(185,154,97,.12);
+}
+
+.button {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: .83rem;
+  font-weight: 600;
+  transition: .2s ease;
+}
+
+.button-gold {
+  background: var(--gold);
+  color: white;
+}
+
+.button-gold:hover {
+  background: var(--gold-dark);
+}
+
+.button-outline {
+  border-color: var(--line);
+  color: var(--gold-dark);
+  background: transparent;
+}
+
+.button-light {
+  background: rgba(255,255,255,.85);
+  border-color: var(--line);
+  color: #78633e;
+}
+
+.toolbar,
+.guest-form,
+.link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.guest-form {
+  align-items: end;
+}
+
+.grow {
+  flex: 1;
+}
+
+.form-message {
+  min-height: 1.2em;
+  color: var(--gold-dark);
+  font-size: .85rem;
+  margin: 12px 0 0;
+}
+
+.new-link {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #f8f5ef;
+}
+
+.link-row input {
+  min-width: 0;
+}
+
+.text-link {
+  color: var(--gold-dark);
+  text-decoration: none;
+  font-size: .88rem;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: .86rem;
+}
+
+th, td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #eee8df;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--muted);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 30px;
+  padding: 5px 9px;
+  font-size: .72rem;
+  background: #f0ede7;
+}
+
+.status.confirmed {
+  color: #376c50;
+  background: #eaf3ed;
+}
+
+.status.declined {
+  color: #985a50;
+  background: #f7ece9;
+}
+
+.status.pending {
+  color: #786b56;
+}
+
+.site-footer {
+  text-align: center;
+  color: #9b9286;
+  font-size: .72rem;
+  padding: 28px 0 8px;
+  letter-spacing: .06em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid #e9e2d6;
+  border-radius: 12px;
+  padding: 18px;
+  display: grid;
+  gap: 8px;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.stat-card strong {
+  font: 500 2rem "Cormorant Garamond", Georgia, serif;
+}
+
+.search-input {
+  max-width: 340px;
+  margin-top: 16px;
+}
+
+
+/* =========================================
+   3. WEDDING INVITATION
+========================================= */
+
+.invitation-page {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 0;
+
+  display: flex;
+  justify-content: center;
+
+  background: #f8f6f1;
+}
+
+/* Main invitation card */
+
+.invitation-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  width: 100%;
+  max-width: 680px;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid rgba(185,154,97,.35);
+
+  /*
+    IMAGE IS PLACED HERE.
+
+    First background layer = white transparency.
+    Second background layer = couple photograph.
+  */
+
+  background-color: #fffefa;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(255,255,255,.35) 0%,
+      rgba(255,255,255,.58) 30%,
+      rgba(255,255,255,.84) 65%,
+      rgba(255,255,255,.95) 100%
+    ),
+    url("../assets/images/couple.webp");
+
+  background-size: cover, cover;
+  background-position: center, center 20%;
+  background-repeat: no-repeat;
+}
+
+/* Invitation content */
+
+.invitation-content {
+  position: relative;
+  z-index: 1;
+
+  width: min(520px, calc(100% - 38px));
+  padding: 45px 0;
+
+  text-align: center;
+}
+
+/* Small introductory heading */
+
+.invitation-content .eyebrow {
+  color: #a98950;
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.intro {
+  font-size: 13px;
+  color: #625b52;
+  line-height: 1.7;
+}
+
+/* Couple names */
+
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(48px, 11vw, 76px);
+  line-height: .95;
+  font-weight: 400;
+
+  color: #35312c;
+  margin: 28px 0;
+}
+
+.couple-names i {
+  font-size: 35px;
+  color: #bd9c60;
+  font-weight: 400;
+  padding: 9px 0;
+}
+
+/* Gold decorative separator */
+
+.gold-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 125px;
+  margin: 20px auto;
+
+  color: #b99a61;
+}
+
+.gold-rule::before,
+.gold-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(185,154,97,.65);
+}
+
+/* Guest name */
+
+.guest-greeting {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 27px;
+  margin: 20px 0 8px;
+  color: #39332c;
+}
+
+.guest-greeting strong {
+  color: #a98950;
+  font-weight: 600;
+}
+
+/* Invitation message */
+
+.invitation-copy {
+  max-width: 390px;
+  margin: 0 auto 24px;
+
+  color: #625b52;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Event details */
+
+.event-details {
+  margin: 24px auto;
+  padding: 20px 10px;
+
+  border-top: 1px solid rgba(185,154,97,.55);
+  border-bottom: 1px solid rgba(185,154,97,.55);
+}
+
+.detail-label {
+  color: #a98950;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.detail-value {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 23px;
+  color: #423c34;
+  margin: 7px 0;
+}
+
+/* RSVP section */
+
+.rsvp-question {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  margin: 25px 0 16px;
+  color: #39332c;
+}
+
+.rsvp-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rsvp-actions .button {
+  min-width: 175px;
+  min-height: 48px;
+  font-size: 12px;
+  letter-spacing: .4px;
+}
+
+.rsvp-actions button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* Confirmation message */
+
+.invitation-content .form-message {
+  color: #927443;
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+/* Closing */
+
+.closing {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+  color: #81796f;
+  margin: 30px 0 5px;
+}
+
+.monogram {
+  color: #b99a61;
+  font-size: 22px;
+  margin: 0;
+}
+
+
+/* =========================================
+   4. MOBILE INVITATION
+========================================= */
+
+@media (max-width: 620px) {
+
+  .invitation-page {
+    display: block;
+    padding: 0;
+    background: #fff;
+  }
+
+  .invitation-card {
+    width: 100%;
+    max-width: none;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    border: none;
+    box-shadow: none;
+
+    align-items: flex-start;
+
+    /*
+      Photograph is more prominent
+      in the upper half of the phone screen.
+    */
+
+    background-position: center, center 25%;
+
+    background-size: cover, cover;
+
+    background-image:
+  linear-gradient(
+    rgba(255, 255, 255, 0.68),
+    rgba(255, 255, 255, 0.68)
+  ),
+  url("../assets/images/couple.webp");
+
+    background-repeat: no-repeat, no-repeat;
+  }
+
+  .invitation-content {
+    width: calc(100% - 34px);
+    padding: 35px 0 28px;
+    margin: 0 auto;
+  }
+
+  .invitation-content .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2.2px;
+  }
+
+  .intro {
+    font-size: 12px;
+  }
+
+  .couple-names {
+    font-size: clamp(43px, 12vw, 62px);
+    margin: 21px 0;
+  }
+
+  .couple-names i {
+    font-size: 29px;
+    padding: 7px 0;
+  }
+
+  .gold-rule {
+    margin: 15px auto;
+  }
+
+  .guest-greeting {
+    font-size: 25px;
+    margin-top: 15px;
+  }
+
+  .invitation-copy {
+    font-size: 12px;
+    margin-bottom: 17px;
+  }
+
+  .event-details {
+    margin: 18px auto;
+    padding: 14px 8px;
+  }
+
+  .detail-label {
+    font-size: 9px;
+  }
+
+  .detail-value {
+    font-size: 21px;
+    margin: 5px 0;
+  }
+
+  .rsvp-question {
+    font-size: 23px;
+    margin: 19px 0 13px;
+  }
+
+  /* Full-width mobile RSVP buttons */
+
+  .rsvp-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .rsvp-actions .button {
+    width: 100%;
+    min-height: 49px;
+  }
+
+  .closing {
+    margin-top: 22px;
+  }
+}
+
+
+/* =========================================
+   5. VERY SMALL PHONE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+  .invitation-content {
+    width: calc(100% - 26px);
+    padding-top: 26px;
+  }
+
+  .couple-names {
+    font-size: 43px;
+  }
+
+  .guest-greeting {
+    font-size: 23px;
+  }
+
+  .detail-value {
+    font-size: 19px;
+  }
+
+  .invitation-copy {
+    line-height: 1.55;
+  }
+
+  .rsvp-actions .button {
+    min-height: 46px;
+  }
+}
+
+
+/* =========================================
+   6. SHORT PHONE SCREENS
+========================================= */
+
+@media (max-height: 720px) and (max-width: 620px) {
+
+  .invitation-content {
+    padding-top: 20px;
+    padding-bottom: 18px;
+  }
+
+  .couple-names {
+    font-size: 40px;
+    margin: 13px 0;
+  }
+
+  .guest-greeting {
+    margin-top: 9px;
+  }
+
+  .event-details {
+    margin: 10px auto;
+    padding: 9px 6px;
+  }
+
+  .detail-value {
+    font-size: 18px;
+    margin: 3px 0;
+  }
+
+  .rsvp-question {
+    margin: 12px 0 9px;
+  }
+
+  .closing {
+    margin-top: 13px;
+  }
+}
+
+
+/* =========================================
+   7. ADMIN MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 620px) {
+
+  .admin-shell {
+    padding-top: 26px;
+  }
+
+  .admin-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  .guest-form,
+  .toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .guest-form .button {
+    width: 100%;
+  }
+
+  .link-row {
+    align-items: stretch;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+}
