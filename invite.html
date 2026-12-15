@@ -1,41 +1,80 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fbfaf7">
-  <title>A Wedding Invitation</title>
+  <meta name="description" content="You are invited to escort Mukiva to Masaka for the introduction ceremony.">
+  <meta property="og:title" content="Mukiva & Cissy">
+  <meta property="og:description" content="Your presence is requested as we escort Mukiva to Masaka for the introduction ceremony.">
+  <meta property="og:type" content="website">
+  <title>Mukiva & Cissy | Introduction Ceremony</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body class="invitation-page">
   <main class="invitation-card">
     <div class="invitation-content">
-      <p class="eyebrow">TOGETHER WITH THEIR FAMILIES</p>
-      <p class="intro">Joyfully invite you to celebrate the wedding of</p>
 
-      <h1 class="couple-names"><span data-placeholder="bride-name">Bride's Name</span><i>&</i><span data-placeholder="groom-name">Groom's Name</span></h1>
+      <p class="eyebrow">A SPECIAL INVITATION</p>
+
+      <p class="intro">
+        Joyfully invite you to join us for the introduction ceremony of
+      </p>
+
+      <h1 class="couple-names">
+        <span>Mukiva</span>
+        <i>&</i>
+        <span>Cissy</span>
+      </h1>
 
       <div class="gold-rule"><span>✦</span></div>
-      <p class="guest-greeting">Dear <strong id="guest-name">Guest</strong>,</p>
-      <p class="invitation-copy">It would mean so much to have you with us as we begin this beautiful new chapter together.</p>
+
+      <p class="guest-greeting">
+        Dear <strong id="guest-name">Guest</strong>,
+      </p>
+
+      <p class="invitation-copy">
+        Your presence is requested as we escort Mukiva to Masaka
+        for the introduction ceremony. We would be honoured to
+        have you with us on this special occasion.
+      </p>
 
       <div class="event-details">
-        <p class="detail-label">THE WEDDING CELEBRATION</p>
-        <p class="detail-value" data-placeholder="event-date">Wedding date</p>
-        <p class="detail-value" data-placeholder="event-time">Time to be announced</p>
-        <p class="detail-value" data-placeholder="event-venue">Venue to be announced</p>
+        <p class="detail-label">THE INTRODUCTION CEREMONY</p>
+        <p class="detail-value" data-placeholder="event-date">
+          Date to be announced
+        </p>
+        <p class="detail-value" data-placeholder="event-time">
+          Time to be announced
+        </p>
+        <p class="detail-value" data-placeholder="event-venue">
+          Masaka
+        </p>
       </div>
 
       <p class="rsvp-question">Will you be joining us?</p>
+
       <div class="rsvp-actions" id="rsvp-actions">
-        <button class="button button-gold" id="yes-button" type="button">Joyfully accepts</button>
-        <button class="button button-light" id="no-button" type="button">Regretfully declines</button>
+        <button class="button button-gold" id="yes-button" type="button">
+          Joyfully accepts
+        </button>
+
+        <button class="button button-light" id="no-button" type="button">
+          Regretfully declines
+        </button>
       </div>
-      <p class="form-message" id="rsvp-message" role="status" aria-live="polite"></p>
+
+      <p class="form-message" id="rsvp-message"
+         role="status" aria-live="polite"></p>
+
       <p class="closing">With love and anticipation</p>
       <p class="monogram">♡</p>
+
     </div>
   </main>
+
   <script type="module" src="js/invite.js"></script>
 </body>
 </html>
